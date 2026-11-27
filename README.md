@@ -1,3 +1,5 @@
+> ⭐ **If you find these notes, practice problems, or `.exe` tools helpful, please consider giving this repository a Star before cloning!** It takes one click and helps others discover this project.
+
 # Python Learning Workspace
 
 This folder is a hands-on Python workspace. It keeps notes, practice problems, mini projects, advanced examples, office and speech scripts, and a few Windows tools in one place. It is useful if you want to start with the basics and then move into data work and automation at your own pace.
