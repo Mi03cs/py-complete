@@ -1,0 +1,41 @@
+# Built Windows executables and PyInstaller output
+# Source .py files stay tracked; only packaged builds are ignored.
+*.exe
+EXE/
+build/
+dist/
+*.spec
+
+# Python cache, bytecode, and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment files and local secrets
+.env
+.env.local
+
+# Logs and local databases
+*.log
+*.sqlite3
+*.db
+
+# Generated audio/video files and temporary output folders
+*.mp3
+*.mp4
+*.wav
+output/
+temp/
+
+# Operating system and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

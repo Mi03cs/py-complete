@@ -1,0 +1,1 @@
+print("The name of the student is {}, his marks are {} and phone number is {}").__format__("harry", "72", "99999888" )
