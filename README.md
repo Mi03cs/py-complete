@@ -1,6 +1,20 @@
-> ⭐ **If you find these notes, practice problems, or `.exe` tools helpful, please consider giving this repository a Star before cloning!** It takes one click and helps others discover this project.
+<div align="center">
+
+<img src="./assets/banner.jpg" alt="py-complete Banner" width="100%" />
 
 # Python Learning Workspace
+
+Notes, practice problems, advanced Python examples, office and speech scripts, and Windows tools in one place.
+
+⭐ If you find these notes, practice problems, or .exe tools helpful, please consider giving this repository a Star before cloning! It takes one click and helps others discover this project.
+
+<a href="https://mi03cs.github.io/py-complete/"><img src="https://img.shields.io/badge/Live-Interactive%20Website-00f5d4?style=for-the-badge" alt="Live Interactive Website" /></a>
+<a href="https://github.com/Mi03cs/py-complete/releases"><img src="https://img.shields.io/badge/Windows-.exe%20Releases-38bdf8?style=for-the-badge" alt="Windows .exe Releases" /></a>
+<a href="./Python%20ChapterWise%20Notes"><img src="https://img.shields.io/badge/Stage%201-Chapterwise%20Notes-7b2cbf?style=for-the-badge" alt="Stage 1 Notes" /></a>
+<a href="./Advance%20py%20%26%20OOP"><img src="https://img.shields.io/badge/Stage%203-OOP%20%26%20Advanced-00f5d4?style=for-the-badge" alt="Stage 3 OOP and Advanced" /></a>
+<a href="./imp%20code"><img src="https://img.shields.io/badge/Utility-Scripts-38bdf8?style=for-the-badge" alt="Utility Scripts" /></a>
+
+</div>
 
 This folder is a hands-on Python workspace. It keeps notes, practice problems, mini projects, advanced examples, office and speech scripts, and a few Windows tools in one place. It is useful if you want to start with the basics and then move into data work and automation at your own pace.
 
@@ -95,7 +109,8 @@ Py Tutroial/
 
 ## Learning Roadmap
 
-### Stage 1: Python Fundamentals and Notes
+<details>
+<summary><b>Stage 1: Python Fundamentals and Notes</b></summary>
 
 Start in `Python ChapterWise Notes/`. The PDFs are scanned notes from a CodeWithHarry-style course. Most chapters have a lesson PDF and a practice-set PDF. Chapters 0 to 9 cover the early material. Chapters 10 to 13 move into classes, file handling, exceptions, type hints, and other advanced bits.
 
@@ -110,7 +125,10 @@ The folder also has small scripts you can run as you go:
 
 After that, skim `The Ultimate Python Handbook.pdf` as a reference. The root `AI RM.pdf` is a separate eight-phase AI roadmap. The hidden `Phases - 1 AIRM/` folder has a calculator script and an empty To-Do List file.
 
-### Stage 2: Core Logic and Problem Solving
+</details>
+
+<details>
+<summary><b>Stage 2: Core Logic and Problem Solving</b></summary>
 
 Move to `PY-100s/`. It has 100 numbered scripts, named `q01` to `q100`, split into six folders:
 
@@ -125,7 +143,10 @@ Move to `PY-100s/`. It has 100 numbered scripts, named `q01` to `q100`, split in
 
 Each script is short. Most end with a plain-language comment block that explains what the code does. `programming_exercises.pdf` is the question list. `tuple_50_functions.pdf` is a quick tuple reference. Two extra scripts show a multiplication table and a simple `pyttsx3` speaker.
 
-### Stage 3: Intermediate and Advanced Python
+</details>
+
+<details>
+<summary><b>Stage 3: Intermediate and Advanced Python</b></summary>
 
 Work through `Advance py & OOP/` next. It contains 57 runnable scripts in 13 topic folders. Each file is a small lesson with comments.
 
@@ -147,7 +168,10 @@ Work through `Advance py & OOP/` next. It contains 57 runnable scripts in 13 top
 
 The scripts use temporary folders or in-memory databases, so most of them do not leave files behind.
 
-### Stage 4: Data Analysis and Automation
+</details>
+
+<details>
+<summary><b>Stage 4: Data Analysis and Automation</b></summary>
 
 Open `Data-Cleaning-with-Python-and-Pandas/` after you are comfortable with lists, dictionaries, and functions. The notebook walks through a messy 10-row dataset. It covers tidy data rules, EDA, box plots, histograms, bad numeric values, outliers, missing values, `assert` checks, and reshaping with `pandas.melt()`. The `README.md` in that folder is a longer written version of the same lesson.
 
@@ -171,15 +195,21 @@ Then explore `Learn/`:
 
 `Comparison.md` explains when to pick Whisper or Vosk, and when to pick pyttsx3 or Edge TTS. `Learn.txt` is a checklist of libraries the author tried. `learn.md` is currently empty.
 
-### Stage 5: Practical Utilities and Windows Executables
+</details>
+
+<details>
+<summary><b>Stage 5: Practical Utilities and Windows Executables</b></summary>
 
 The last stage is the useful stuff. `imp code/` has the source scripts. `Video-to-mp3 py/` has the audio scripts. `EXE/` has Windows builds of six of those tools, plus one tree tool whose source is not in this folder. See the next section for the file-by-file list.
 
 Some scripts have hard-coded paths such as `E:\Videos` and `E:\pdf piicd certificate`. Open the `.py` file and change those paths for your machine.
 
+</details>
+
 ## Tools & Utility Scripts
 
-### Standalone Python tools
+<details>
+<summary><b>Standalone Python tools</b></summary>
 
 | Script | What it does |
 | --- | --- |
@@ -200,7 +230,10 @@ Some scripts have hard-coded paths such as `E:\Videos` and `E:\pdf piicd certifi
 
 The audio scripts need `ffmpeg` installed and available on `PATH`.
 
-### Windows .exe tools
+</details>
+
+<details>
+<summary><b>Windows .exe tools</b></summary>
 
 These are Windows builds made with PyInstaller. They do not need Python installed to run.
 
@@ -216,11 +249,16 @@ These are Windows builds made with PyInstaller. They do not need Python installe
 
 The three audio executables still need `ffmpeg` on your system. They also use the hard-coded `E:\Videos` folder, so edit and rebuild the Python source if your files live somewhere else.
 
-### Windows Executables (.exe) via GitHub Releases
+</details>
+
+<details>
+<summary><b>Windows Executables (.exe) via GitHub Releases</b></summary>
 
 The `.exe` binaries are kept out of the main repository tree to keep the repo lightweight. This applies to `Structure Maker.exe`, `TreeExtractor.exe`, `Code Extractor-pxt.exe`, `Code-Extractor-txt.exe`, `mp3-merge.exe`, `mp4-to-mp3.exe`, and `video-to mp3.exe`. The `.py` source code for these tools is kept in `imp code/` and `Video-to-mp3 py/`.
 
 Windows users can get the ready-to-run files from the **Releases** tab on the right side of the GitHub repository page. Open **Releases**, choose the latest release, and download the `.exe` file you need. You do not need Python installed to run it.
+
+</details>
 
 ## How to Get Started
 
