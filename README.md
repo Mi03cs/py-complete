@@ -6,15 +6,20 @@
 
 Notes, practice problems, advanced Python examples, office and speech scripts, and Windows tools in one place.
 
-⭐ If you find these notes, practice problems, or .exe tools helpful, please consider giving this repository a Star before cloning! It takes one click and helps others discover this project.
+🌐 **Explore the Live Interactive 3D Website:** [https://mi03cs.github.io/py-complete/](https://mi03cs.github.io/py-complete/)
 
-<a href="https://mi03cs.github.io/py-complete/"><img src="https://img.shields.io/badge/Live-Interactive%20Website-00f5d4?style=for-the-badge" alt="Live Interactive Website" /></a>
-<a href="https://github.com/Mi03cs/py-complete/releases"><img src="https://img.shields.io/badge/Windows-.exe%20Releases-38bdf8?style=for-the-badge" alt="Windows .exe Releases" /></a>
-<a href="./Python%20ChapterWise%20Notes"><img src="https://img.shields.io/badge/Stage%201-Chapterwise%20Notes-7b2cbf?style=for-the-badge" alt="Stage 1 Notes" /></a>
-<a href="./Advance%20py%20%26%20OOP"><img src="https://img.shields.io/badge/Stage%203-OOP%20%26%20Advanced-00f5d4?style=for-the-badge" alt="Stage 3 OOP and Advanced" /></a>
-<a href="./imp%20code"><img src="https://img.shields.io/badge/Utility-Scripts-38bdf8?style=for-the-badge" alt="Utility Scripts" /></a>
+⭐ *If you find these notes, practice problems, or `.exe` tools helpful, please consider giving this repository a Star before cloning! It takes one click and helps others discover this project.*
+
+<p>
+  <a href="https://mi03cs.github.io/py-complete/"><img src="https://img.shields.io/badge/Live-Interactive%20Website-00f5d4?style=for-the-badge" alt="Live Interactive Website" /></a>
+  <a href="https://github.com/Mi03cs/py-complete/releases"><img src="https://img.shields.io/badge/Windows-.exe%20Releases-38bdf8?style=for-the-badge" alt="Windows .exe Releases" /></a>
+  <a href="./Python%20ChapterWise%20Notes"><img src="https://img.shields.io/badge/Stage%201-Chapterwise%20Notes-7b2cbf?style=for-the-badge" alt="Stage 1 Notes" /></a>
+  <a href="./Advance%20py%20%26%20OOP"><img src="https://img.shields.io/badge/Stage%203-OOP%20%26%20Advanced-00f5d4?style=for-the-badge" alt="Stage 3 OOP and Advanced" /></a>
+  <a href="./imp%20code"><img src="https://img.shields.io/badge/Utility-Scripts-38bdf8?style=for-the-badge" alt="Utility Scripts" /></a>
+</p>
 
 </div>
+
 
 This folder is a hands-on Python workspace. It keeps notes, practice problems, mini projects, advanced examples, office and speech scripts, and a few Windows tools in one place. It is useful if you want to start with the basics and then move into data work and automation at your own pace.
 

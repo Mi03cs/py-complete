@@ -220,36 +220,88 @@
     .hero {
       position: relative;
       overflow: hidden;
-      min-height: 310px;
+      min-height: 340px;
       padding: 44px 46px;
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(270px, 0.75fr);
       align-items: center;
+      gap: 34px;
       isolation: isolate;
     }
 
-    .hero-banner {
+    .hero-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      opacity: 0.52;
+      display: block;
       z-index: -2;
-      transition: transform 0.8s ease;
+      pointer-events: none;
+      opacity: 0.9;
     }
 
-    .hero:hover .hero-banner { transform: scale(1.025); }
+    html[data-theme="light"] .hero-canvas { opacity: 0.42; }
 
     .hero::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: var(--hero-veil);
+      background:
+        linear-gradient(90deg, rgba(7, 9, 15, 0.92) 0%, rgba(7, 9, 15, 0.66) 42%, rgba(7, 9, 15, 0.28) 100%),
+        radial-gradient(circle at 78% 28%, rgba(123, 44, 191, 0.16), transparent 46%);
     }
 
-    .hero-content { max-width: 760px; }
+    html[data-theme="light"] .hero::after {
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.76) 42%, rgba(255, 255, 255, 0.34) 100%),
+        radial-gradient(circle at 78% 28%, rgba(123, 44, 191, 0.10), transparent 46%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+    }
+
+    .hero-preview {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel-strong);
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), 0 0 32px rgba(0, 245, 212, 0.10);
+    }
+
+    .hero-preview img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      transition: opacity 0.3s ease;
+    }
+
+    .hero-preview figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 4px 2px;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-preview figcaption span:first-child { color: var(--cyan); }
 
     .eyebrow {
       display: inline-flex;
@@ -359,6 +411,8 @@
     }
 
     .stage-card {
+      position: relative;
+      overflow: hidden;
       text-align: left;
       padding: 17px 17px 15px;
       border-radius: 17px;
@@ -367,14 +421,32 @@
       color: var(--text);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.14s ease-out, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .stage-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-      box-shadow: 0 16px 40px rgba(0, 245, 212, 0.10);
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: inherit;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 245, 212, 0.20), transparent 62%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
     }
+
+    .stage-card:hover::before { opacity: 1; }
+
+    .stage-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 22px 48px rgba(0, 245, 212, 0.14), 0 8px 20px rgba(123, 44, 191, 0.18);
+    }
+
+    .stage-card > * { position: relative; z-index: 1; }
 
     .stage-no {
       display: block;
@@ -475,6 +547,7 @@
       overflow-y: auto;
       flex: 1;
       font-size: 13px;
+      perspective: 900px;
     }
 
     .tree-children {
@@ -496,20 +569,28 @@
       background: transparent;
       color: var(--muted);
       text-align: left;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      transform: translateZ(0);
+      transform-style: preserve-3d;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 10px rgba(0, 0, 0, 0.10);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease,
+        transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .tree-btn:hover {
       background: rgba(0, 245, 212, 0.07);
       color: var(--text);
       border-color: var(--border);
+      transform: translate3d(3px, -1px, 8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.20), 0 0 18px rgba(0, 245, 212, 0.10);
     }
 
     .tree-btn.active {
       color: var(--cyan);
       background: rgba(0, 245, 212, 0.11);
       border-color: var(--border-strong);
-      box-shadow: inset 0 0 18px rgba(0, 245, 212, 0.05);
+      transform: translate3d(2px, 0, 6px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18), inset 0 0 18px rgba(0, 245, 212, 0.08),
+        0 0 16px rgba(0, 245, 212, 0.08);
     }
 
     .caret {
@@ -567,7 +648,22 @@
       line-height: 1.6;
     }
 
-    .viewer { min-width: 0; overflow: hidden; }
+    .viewer {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      transform: perspective(1200px) translateZ(0);
+      transform-style: preserve-3d;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .viewer:hover {
+      transform: perspective(1200px) rotateX(-0.5deg) translate3d(0, -3px, 12px);
+      border-color: var(--border-strong);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.30), 0 0 34px rgba(0, 245, 212, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
 
     .viewer-toolbar {
       display: flex;
@@ -645,6 +741,7 @@
       border-radius: 16px;
       overflow: hidden;
       background: var(--code-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 12px 30px rgba(0, 0, 0, 0.14);
     }
 
     .code-head {
@@ -913,14 +1010,17 @@
       }
       .sidebar.open { display: flex; }
       .sidebar-toggle { display: inline-flex !important; }
-      .hero { padding: 34px 26px; min-height: 280px; }
+      .hero { padding: 34px 26px; min-height: 280px; grid-template-columns: 1fr; gap: 24px; }
+      .hero-preview { max-width: 560px; }
     }
 
     @media (max-width: 620px) {
       .page { padding: 14px 14px 36px; }
       .topbar { padding: 14px 14px 0; }
-      .hero { padding: 28px 20px; border-radius: 18px; }
+      .hero { padding: 28px 20px; border-radius: 18px; gap: 20px; }
       .hero p { font-size: 13px; }
+      .hero-preview { padding: 7px; }
+      .hero-preview figcaption { font-size: 9px; }
       .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .content { padding: 14px; }
       .viewer-toolbar { padding: 13px 14px; }
@@ -951,7 +1051,7 @@
 
   <main class="page">
     <section class="hero glass" aria-labelledby="heroTitle">
-      <img class="hero-banner" src="./assets/banner.jpg" alt="py-complete Banner" onerror="this.style.display='none'" />
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero-content">
         <span class="eyebrow">GitHub Pages · Interactive Explorer</span>
         <h1 id="heroTitle">Python, <em>opened up.</em></h1>
@@ -962,6 +1062,10 @@
           <a class="pill pill-violet" href="https://github.com/Mi03cs/py-complete" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         </div>
       </div>
+      <figure class="hero-preview" id="heroPreview">
+        <img src="./assets/banner.jpg" alt="py-complete project banner with the repository title" onerror="this.style.opacity='0'" />
+        <figcaption><span>Banner preview</span><span>py-complete / main</span></figcaption>
+      </figure>
     </section>
 
     <div class="section-label" id="roadmap">Learning roadmap</div>
@@ -1039,6 +1143,7 @@
   <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1109,6 +1214,241 @@
         const open = sidebar.classList.toggle("open");
         sidebarToggle.setAttribute("aria-expanded", String(open));
       });
+
+      /* ---------- 3D neon hero ---------- */
+
+      function initHero3D() {
+        const hero = document.querySelector(".hero");
+        const canvas = document.getElementById("heroCanvas");
+        if (!hero || !canvas || !window.THREE) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: false,
+            powerPreference: "low-power"
+          });
+        } catch (e) {
+          canvas.style.display = "none";
+          return;
+        }
+
+        renderer.setClearColor(0x000000, 0);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 100);
+        camera.position.set(0, 0, 10);
+
+        const world = new THREE.Group();
+        scene.add(world);
+
+        const cyan = new THREE.Color(0x00f5d4);
+        const violet = new THREE.Color(0x7b2cbf);
+        const sky = new THREE.Color(0x38bdf8);
+
+        // Lightweight particle field with cyan / violet / sky colors.
+        const count = 420;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 18;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 7;
+          const pick = Math.random();
+          const color = pick > 0.66 ? violet : (pick > 0.33 ? cyan : sky);
+          colors[i * 3] = color.r;
+          colors[i * 3 + 1] = color.g;
+          colors[i * 3 + 2] = color.b;
+        }
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        particleGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        const particles = new THREE.Points(particleGeo, new THREE.PointsMaterial({
+          size: 0.045,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.78,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        }));
+        world.add(particles);
+
+        // Faint code-node network linking nearby points.
+        const nodes = [];
+        for (let i = 0; i < 18; i++) {
+          nodes.push(new THREE.Vector3(
+            (Math.random() - 0.5) * 13,
+            (Math.random() - 0.5) * 7,
+            (Math.random() - 0.5) * 4
+          ));
+        }
+        const links = [];
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            if (nodes[i].distanceTo(nodes[j]) < 4.2) links.push(nodes[i], nodes[j]);
+          }
+        }
+        const network = new THREE.LineSegments(
+          new THREE.BufferGeometry().setFromPoints(links),
+          new THREE.LineBasicMaterial({ color: violet, transparent: true, opacity: 0.34, depthWrite: false })
+        );
+        world.add(network);
+
+        // Floating translucent polyhedra with glowing wireframe edges.
+        const geometries = [
+          new THREE.IcosahedronGeometry(0.72, 0),
+          new THREE.OctahedronGeometry(0.62, 0),
+          new THREE.TetrahedronGeometry(0.78, 0),
+          new THREE.DodecahedronGeometry(0.52, 0),
+          new THREE.IcosahedronGeometry(0.42, 0),
+          new THREE.OctahedronGeometry(0.48, 0)
+        ];
+        const shapes = [];
+        geometries.forEach(function (geometry, index) {
+          const color = index % 2 === 0 ? cyan : violet;
+          const group = new THREE.Group();
+          group.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+            color: color,
+            transparent: true,
+            opacity: 0.07,
+            depthWrite: false,
+            side: THREE.DoubleSide
+          })));
+          group.add(new THREE.LineSegments(
+            new THREE.EdgesGeometry(geometry),
+            new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.68, depthWrite: false })
+          ));
+          group.position.set(
+            (Math.random() - 0.5) * 12,
+            (Math.random() - 0.5) * 6,
+            (Math.random() - 0.5) * 3
+          );
+          group.userData.spin = 0.0014 + Math.random() * 0.0022;
+          world.add(group);
+          shapes.push(group);
+        });
+
+        let pointerX = 0;
+        let pointerY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let scrollTilt = 0;
+        let frame = 0;
+        let visible = true;
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const active = !reduced;
+
+        function resize() {
+          const width = Math.max(hero.clientWidth, 1);
+          const height = Math.max(hero.clientHeight, 1);
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          if (!active) renderer.render(scene, camera);
+        }
+
+        function renderFrame() {
+          currentX += (pointerX - currentX) * 0.045;
+          currentY += (pointerY - currentY) * 0.045;
+          world.rotation.y = currentX * 0.16 + scrollTilt * 0.12;
+          world.rotation.x = -currentY * 0.11;
+          world.rotation.z = scrollTilt * 0.05;
+          camera.position.x = currentX * 1.1;
+          camera.position.y = -currentY * 0.7;
+          camera.lookAt(0, 0, 0);
+          particles.rotation.y += 0.00035;
+          network.rotation.z += 0.0002;
+          shapes.forEach(function (shape) {
+            shape.rotation.x += shape.userData.spin;
+            shape.rotation.y += shape.userData.spin * 0.7;
+          });
+          renderer.render(scene, camera);
+        }
+
+        function animate() {
+          if (!active || !visible || document.hidden) return;
+          renderFrame();
+          frame = window.requestAnimationFrame(animate);
+        }
+
+        function start() {
+          if (active && visible && !document.hidden && !frame) {
+            frame = window.requestAnimationFrame(animate);
+          }
+        }
+
+        function stop() {
+          if (frame) window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+
+        hero.addEventListener("pointermove", function (event) {
+          const rect = hero.getBoundingClientRect();
+          pointerX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+          pointerY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+        });
+        hero.addEventListener("pointerleave", function () { pointerX = 0; pointerY = 0; });
+
+        window.addEventListener("scroll", function () {
+          scrollTilt = Math.min(Math.max(window.scrollY / 700, 0), 1);
+          if (!active) renderer.render(scene, camera);
+        }, { passive: true });
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) stop();
+          else start();
+        });
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            if (visible) start(); else stop();
+          }, { threshold: 0.01 });
+          observer.observe(hero);
+        }
+
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(resize).observe(hero);
+        } else {
+          window.addEventListener("resize", resize);
+        }
+
+        resize();
+        renderer.render(scene, camera);
+        start();
+      }
+
+      function initTilt(element, maxX, maxY) {
+        if (!element) return;
+        const reset = function () {
+          element.style.setProperty("--rx", "0deg");
+          element.style.setProperty("--ry", "0deg");
+          element.style.setProperty("--mx", "50%");
+          element.style.setProperty("--my", "50%");
+        };
+        reset();
+        element.addEventListener("pointermove", function (event) {
+          if (event.pointerType === "touch") return;
+          const rect = element.getBoundingClientRect();
+          const px = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
+          const py = Math.min(Math.max((event.clientY - rect.top) / rect.height, 0), 1);
+          element.style.setProperty("--rx", ((0.5 - py) * maxX).toFixed(2) + "deg");
+          element.style.setProperty("--ry", ((px - 0.5) * maxY).toFixed(2) + "deg");
+          element.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          element.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        });
+        element.addEventListener("pointerleave", reset);
+        element.addEventListener("blur", reset);
+      }
+
+      initHero3D();
+      if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll(".stage-card").forEach(function (card) { initTilt(card, 9, 12); });
+        initTilt(document.getElementById("heroPreview"), 6, 9);
+      }
 
       /* ---------- Repository tree ---------- */
 
